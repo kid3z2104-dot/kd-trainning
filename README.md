@@ -1,0 +1,2 @@
+# kd-trainning
+Build character 
