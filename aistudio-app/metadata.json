@@ -1,0 +1,5 @@
+{
+  "name": "KD Character Studio",
+  "description": "Hybrid Character Training Studio: Curate face datasets (photos, folders, ZIP, videos), score & auto-caption with Gemini 4 Hydrogen, synthesize a Character Bible, generate consistent turnaround sheets & portraits with Nano Banana 2.1 (up to 14 refs), and export LoRA datasets + Google Colab notebooks.",
+  "requestFramePermissions": []
+}

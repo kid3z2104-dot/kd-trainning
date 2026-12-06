@@ -36,3 +36,8 @@ Copy `.env.example` to `.env` if you want to customize folder IDs or defaults:
 - `DRIVE_ROOT_FOLDER_ID`: `1inPbVnMJR-ixEKDTfbJ3xm9F16CyWfkH` (`Kd porrtrait training`)
 - `DRIVE_FACE_FOLDER_ID`: `1llLk2nY7DiklyGfVgTTlUZEbxTr7pV1G` (`face/`)
 - `DRIVE_OUTPUT_FOLDER_ID`: `1jQy9I6nw6fvetknR_L2OmwrUUF4tXBnG` (`output/`)
+
+## Google AI Studio Build Package (`aistudio-app/`)
+
+A standalone **Node.js (Express) + Vite + React + TypeScript + `@google/genai`** package built for **Google AI Studio Build Mode** lives in [`aistudio-app/`](aistudio-app/) and is also published at the root of the **`aistudio-build`** branch for one-click **Import from GitHub** inside Google AI Studio (`https://aistudio.google.com/apps`).
+
