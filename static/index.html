@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="KD Character Studio: Curate Google Drive face datasets, synthesize a Character Bible, generate consistent portraits with Gemini Nano Banana 2.1, and export LoRA datasets + Colab notebooks.">
+  <title>KD Character Studio — Portrait Training &amp; Consistency Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Studio navigation">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">KD</span>
+        <div>
+          <p class="brand-title">KD Character Studio</p>
+          <p class="brand-sub">Drive &middot; Gemini &middot; LoRA</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Workspace views">
+        <button type="button" class="nav-btn is-active" data-view="overview" aria-current="page">
+          <span class="nav-index">01</span>
+          <span>Overview &amp; Pipeline</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="dataset">
+          <span class="nav-index">02</span>
+          <span>Face Dataset</span>
+          <span class="nav-badge" id="nav-count-dataset">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="bible">
+          <span class="nav-index">03</span>
+          <span>Character Bible</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="studio">
+          <span class="nav-index">04</span>
+          <span>Character Studio</span>
+          <span class="nav-badge" id="nav-count-gens">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="export">
+          <span class="nav-index">05</span>
+          <span>LoRA &amp; Drive Output</span>
+        </button>
+      </nav>
+
+      <section class="sidebar-status" aria-label="Environment connections">
+        <h2 class="eyebrow">Connections</h2>
+        <ul class="status-list">
+          <li>
+            <span class="status-dot" id="dot-drive" aria-hidden="true"></span>
+            <span class="status-label">Google Drive</span>
+            <span class="status-val" id="txt-drive">Checking...</span>
+          </li>
+          <li>
+            <span class="status-dot" id="dot-gemini" aria-hidden="true"></span>
+            <span class="status-label">Gemini API</span>
+            <span class="status-val" id="txt-gemini">Checking...</span>
+          </li>
+        </ul>
+        <div class="folder-links">
+          <a id="link-drive-face" href="https://drive.google.com/drive/folders/1llLk2nY7DiklyGfVgTTlUZEbxTr7pV1G" target="_blank" rel="noopener">Open Drive face/</a>
+          <a id="link-drive-output" href="https://drive.google.com/drive/folders/1jQy9I6nw6fvetknR_L2OmwrUUF4tXBnG" target="_blank" rel="noopener">Open Drive output/</a>
+        </div>
+      </section>
+    </aside>
+
+    <div class="workspace-column">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Overview &amp; Pipeline</h1>
+          <p class="topbar-sub" id="page-subtitle">Kd porrtrait training &mdash; Sync face photos, lock character identity, generate assets &amp; export LoRA pack.</p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-secondary" id="btn-top-sync">Sync Drive face/</button>
+          <button type="button" class="btn btn-primary" id="btn-top-analyze">Run AI Analysis</button>
+        </div>
+      </header>
+
+      <section class="job-banner" id="job-banner" hidden aria-live="polite">
+        <div class="job-banner-head">
+          <strong id="job-banner-title">Running job...</strong>
+          <span class="mono" id="job-banner-pct">0%</span>
+        </div>
+        <progress id="job-banner-progress" value="0" max="100"></progress>
+        <p class="job-banner-msg" id="job-banner-msg"></p>
+      </section>
+
+      <main class="main-content">
+        <!-- VIEW 1: OVERVIEW -->
+        <section class="view is-active" id="view-overview" aria-label="Overview and pipeline">
+          <div class="metrics-strip">
+            <article class="metric-card">
+              <p class="eyebrow">Unique Face Frames</p>
+              <p class="metric-value" id="m-unique">0</p>
+              <p class="metric-note" id="m-dups">0 duplicates filtered</p>
+            </article>
+            <article class="metric-card">
+              <p class="eyebrow">AI Scored &amp; Captioned</p>
+              <p class="metric-value" id="m-analyzed">0</p>
+              <p class="metric-note">Gemini 4 Hydrogen</p>
+            </article>
+            <article class="metric-card">
+              <p class="eyebrow">Pinned Face Refs</p>
+              <p class="metric-value" id="m-refs">0 / 14</p>
+              <p class="metric-note">Nano Banana 2.1 fusion</p>
+            </article>
+            <article class="metric-card">
+              <p class="eyebrow">LoRA Ready Images</p>
+              <p class="metric-value" id="m-lora">0</p>
+              <p class="metric-note" id="m-gens">0 studio outputs</p>
+            </article>
+          </div>
+
+          <div class="two-col">
+            <article class="panel">
+              <div class="panel-head">
+                <h2>4-Step Training Workflow</h2>
+                <span class="mono tag" id="trigger-pill">trigger: kdchar</span>
+              </div>
+              <ol class="pipeline-steps">
+                <li class="step-row">
+                  <span class="step-num">1</span>
+                  <div class="step-body">
+                    <h3>Sync &amp; Preprocess Drive <code>face/</code></h3>
+                    <p>Downloads photos &amp; videos, converts HEIC/PNG/MOV/GIF into clean RGB frames, and flags duplicates via perceptual hashing.</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary" id="btn-step-sync">Sync Now</button>
+                </li>
+                <li class="step-row">
+                  <span class="step-num">2</span>
+                  <div class="step-body">
+                    <h3>AI Quality Score, Caption &amp; Character Bible</h3>
+                    <p>Uses Gemini 4 Hydrogen to score face clarity, tag head angles, write LoRA captions, pin the top multi-angle refs, and draft the Character Bible.</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary" id="btn-step-analyze">Analyze</button>
+                </li>
+                <li class="step-row">
+                  <span class="step-num">3</span>
+                  <div class="step-body">
+                    <h3>Generate Consistent Character Assets</h3>
+                    <p>Produces turnaround sheets, expression grids, and custom scenes with Nano Banana 2.1 multi-reference fusion and saves straight to Drive <code>output/</code>.</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary" data-jump="studio">Open Studio</button>
+                </li>
+                <li class="step-row">
+                  <span class="step-num">4</span>
+                  <div class="step-body">
+                    <h3>Export LoRA Dataset ZIP &amp; Colab Notebook</h3>
+                    <p>Packages captioned images + <code>metadata.jsonl</code> + ready-to-run FLUX.1-dev / SDXL Colab trainer into Drive <code>output/</code>.</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary" data-jump="export">Export Pack</button>
+                </li>
+              </ol>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Project Configuration</h2>
+              </div>
+              <form id="project-config-form" class="form-stack">
+                <div class="field-row">
+                  <label for="cfg-char-name">Character Name</label>
+                  <input type="text" id="cfg-char-name" name="character_name" required>
+                </div>
+                <div class="field-row">
+                  <label for="cfg-trigger">LoRA Trigger Word</label>
+                  <input type="text" id="cfg-trigger" name="trigger_word" class="mono" required>
+                </div>
+                <div class="field-row">
+                  <label for="cfg-root-id">Drive Root Folder ID</label>
+                  <input type="text" id="cfg-root-id" name="drive_root_folder_id" class="mono" required>
+                </div>
+                <div class="field-row">
+                  <label for="cfg-face-id">Drive <code>face/</code> Folder ID</label>
+                  <input type="text" id="cfg-face-id" name="drive_face_folder_id" class="mono" required>
+                </div>
+                <div class="field-row">
+                  <label for="cfg-output-id">Drive <code>output/</code> Folder ID</label>
+                  <input type="text" id="cfg-output-id" name="drive_output_folder_id" class="mono" required>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Save Settings</button>
+                  <span class="inline-feedback" id="cfg-saved-msg"></span>
+                </div>
+              </form>
+
+              <div class="activity-box">
+                <h3 class="eyebrow">Recent Jobs</h3>
+                <ul class="job-history" id="job-history-list">
+                  <li class="muted">No background jobs run yet.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 2: FACE DATASET -->
+        <section class="view" id="view-dataset" aria-label="Face dataset curation">
+          <div class="toolbar">
+            <search>
+              <form class="filter-bar" id="dataset-filter-form">
+                <label class="sr-only" for="filter-search">Search files or captions</label>
+                <input type="search" id="filter-search" placeholder="Search filename, angle, caption...">
+                <label class="sr-only" for="filter-status">Filter by status</label>
+                <select id="filter-status">
+                  <option value="unique">Unique frames only</option>
+                  <option value="pinned">Pinned face refs</option>
+                  <option value="keep">Usability: Keep</option>
+                  <option value="review">Usability: Review</option>
+                  <option value="reject">Usability: Reject</option>
+                  <option value="duplicates">Duplicates only</option>
+                  <option value="all">All frames</option>
+                </select>
+                <label class="sr-only" for="filter-angle">Filter by angle</label>
+                <select id="filter-angle">
+                  <option value="all">All angles</option>
+                  <option value="front">Front</option>
+                  <option value="three-quarter">Three-quarter</option>
+                  <option value="profile">Profile</option>
+                  <option value="other">Other</option>
+                </select>
+              </form>
+            </search>
+            <div class="toolbar-actions">
+              <button type="button" class="btn btn-secondary" id="btn-auto-pick">Auto-Pick Top 12 Refs</button>
+              <button type="button" class="btn btn-primary" id="btn-dataset-analyze">AI Score &amp; Caption</button>
+            </div>
+          </div>
+
+          <div class="contact-sheet" id="dataset-grid" aria-live="polite"></div>
+        </section>
+
+        <!-- VIEW 3: CHARACTER BIBLE -->
+        <section class="view" id="view-bible" aria-label="Character Bible editor">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Character Identity Bible</h2>
+                <p class="muted">Synthesized from your pinned multi-angle face references and automatically injected into Studio generations.</p>
+              </div>
+              <button type="button" class="btn btn-secondary" id="btn-bible-resynth">Re-Synthesize with Gemini</button>
+            </div>
+
+            <form id="bible-form" class="bible-grid">
+              <div class="field-row span-2">
+                <label for="b-summary">Executive Character Summary</label>
+                <textarea id="b-summary" name="summary" rows="3" placeholder="Run AI Analysis or click Re-Synthesize with Gemini to populate..."></textarea>
+              </div>
+              <div class="field-row">
+                <label for="b-age">Apparent Age Range</label>
+                <input type="text" id="b-age" name="age_range">
+              </div>
+              <div class="field-row">
+                <label for="b-skin">Skin Tone &amp; Texture</label>
+                <input type="text" id="b-skin" name="skin_tone">
+              </div>
+              <div class="field-row">
+                <label for="b-face">Face Structure &amp; Jawline</label>
+                <textarea id="b-face" name="face_structure" rows="2"></textarea>
+              </div>
+              <div class="field-row">
+                <label for="b-eyes">Eyes &amp; Eyebrows</label>
+                <textarea id="b-eyes" name="eyes" rows="2"></textarea>
+              </div>
+              <div class="field-row">
+                <label for="b-hair">Hair Style &amp; Color</label>
+                <textarea id="b-hair" name="hair" rows="2"></textarea>
+              </div>
+              <div class="field-row">
+                <label for="b-features">Distinctive Features</label>
+                <textarea id="b-features" name="distinctive_features" rows="2"></textarea>
+              </div>
+              <div class="field-row span-2">
+                <label for="b-style">Style &amp; Vibe Notes</label>
+                <input type="text" id="b-style" name="style_vibe">
+              </div>
+              <div class="field-row span-2">
+                <label for="b-consistency">Identity Consistency Prompt Anchor</label>
+                <textarea id="b-consistency" name="consistency_prompt" rows="3"></textarea>
+              </div>
+              <div class="field-row span-2">
+                <label for="b-negative">Negative Traits (Avoid)</label>
+                <input type="text" id="b-negative" name="negative_traits">
+              </div>
+              <div class="form-actions span-2">
+                <button type="submit" class="btn btn-primary">Save Character Bible</button>
+                <span class="inline-feedback" id="bible-saved-msg"></span>
+              </div>
+            </form>
+          </article>
+        </section>
+
+        <!-- VIEW 4: CHARACTER STUDIO -->
+        <section class="view" id="view-studio" aria-label="Character image generation studio">
+          <div class="studio-layout">
+            <article class="panel studio-controls">
+              <div class="panel-head">
+                <h2>Nano Banana 2.1 Studio</h2>
+                <span class="mono tag" id="studio-ref-count">0 refs pinned</span>
+              </div>
+
+              <div class="preset-section">
+                <p class="eyebrow">Quick Presets</p>
+                <div class="preset-chips" id="preset-chips"></div>
+              </div>
+
+              <form id="studio-form" class="form-stack">
+                <div class="field-row">
+                  <label for="st-prompt">Scene &amp; Pose Directive</label>
+                  <textarea id="st-prompt" name="prompt" rows="5" required placeholder="Describe pose, lighting, wardrobe, camera lens, and setting..."></textarea>
+                </div>
+
+                <div class="inline-grid-3">
+                  <div class="field-row">
+                    <label for="st-model">Model</label>
+                    <select id="st-model" name="model">
+                      <option value="gemini-nano-banana-2.1">Nano Banana 2.1 (Recommended)</option>
+                      <option value="gemini-3-pro-image">Nano Banana Pro (Complex)</option>
+                    </select>
+                  </div>
+                  <div class="field-row">
+                    <label for="st-aspect">Aspect Ratio</label>
+                    <select id="st-aspect" name="aspect_ratio">
+                      <option value="3:4">3:4 Portrait</option>
+                      <option value="1:1">1:1 Square</option>
+                      <option value="4:5">4:5 Editorial</option>
+                      <option value="3:2">3:2 Contact Sheet</option>
+                      <option value="16:9">16:9 Turnaround / Cinema</option>
+                      <option value="9:16">9:16 Vertical</option>
+                    </select>
+                  </div>
+                  <div class="field-row">
+                    <label for="st-size">Resolution</label>
+                    <select id="st-size" name="image_size">
+                      <option value="1K">1K (Fast)</option>
+                      <option value="2K">2K (High Detail)</option>
+                      <option value="4K">4K (Ultra)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <label class="checkbox-row">
+                  <input type="checkbox" id="st-upload-drive" checked>
+                  <span>Automatically upload generated PNG to Google Drive <code>output/</code></span>
+                </label>
+
+                <button type="submit" class="btn btn-primary btn-block" id="btn-generate">Generate Consistent Portrait</button>
+              </form>
+
+              <div class="pinned-strip-wrap">
+                <p class="eyebrow">Active Reference Pack</p>
+                <div class="pinned-strip" id="studio-pinned-strip"></div>
+              </div>
+            </article>
+
+            <article class="panel studio-gallery-panel">
+              <div class="panel-head">
+                <h2>Generated Character Gallery</h2>
+                <span class="muted" id="gallery-count-label">0 assets</span>
+              </div>
+              <div class="output-gallery" id="studio-gallery"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 5: LORA & DRIVE OUTPUT -->
+        <section class="view" id="view-export" aria-label="LoRA export and Drive output folder">
+          <div class="two-col">
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Export LoRA Dataset &amp; Colab Trainer</h2>
+              </div>
+              <p class="muted">Builds a clean ZIP archive (<code>*.jpg</code> + <code>*.txt</code> captions + <code>metadata.jsonl</code> + <code>character_bible.json</code>) and a ready-to-run Google Colab GPU notebook configured for your Drive <code>output/</code> folder.</p>
+
+              <form id="export-form" class="form-stack">
+                <div class="inline-grid-3">
+                  <div class="field-row">
+                    <label for="ex-trainer">Base Model</label>
+                    <select id="ex-trainer" name="trainer">
+                      <option value="flux">FLUX.1-dev (Ostris ai-toolkit)</option>
+                      <option value="sdxl">SDXL 1.0 (Ostris ai-toolkit)</option>
+                    </select>
+                  </div>
+                  <div class="field-row">
+                    <label for="ex-res">Max Resolution</label>
+                    <select id="ex-res" name="resolution">
+                      <option value="1024" selected>1024px</option>
+                      <option value="768">768px</option>
+                      <option value="512">512px</option>
+                    </select>
+                  </div>
+                  <div class="field-row">
+                    <label for="ex-steps">Training Steps</label>
+                    <input type="number" id="ex-steps" name="steps" value="1000" min="200" max="5000" step="100">
+                  </div>
+                </div>
+
+                <label class="checkbox-row">
+                  <input type="checkbox" id="ex-upload-drive" checked>
+                  <span>Upload Dataset ZIP &amp; Colab Notebook to Google Drive <code>output/</code></span>
+                </label>
+
+                <button type="submit" class="btn btn-primary" id="btn-export-lora">Build &amp; Export LoRA Pack</button>
+              </form>
+
+              <div class="exports-history-wrap">
+                <h3 class="eyebrow">Export History</h3>
+                <ul class="exports-list" id="exports-history"></ul>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Live Google Drive <code>output/</code> Folder</h2>
+                <button type="button" class="btn btn-secondary" id="btn-refresh-drive-output">Refresh</button>
+              </div>
+              <p class="muted" id="drive-output-meta">Loading folder contents...</p>
+              <ul class="drive-file-list" id="drive-output-list"></ul>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Native light-dismiss modal dialog for inspecting & editing a dataset image -->
+  <dialog id="inspector-dialog" closedby="any" aria-labelledby="inspector-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h2 id="inspector-title">Inspect Reference Frame</h2>
+        <form method="dialog">
+          <button type="submit" class="btn btn-secondary" aria-label="Close inspector">Close</button>
+        </form>
+      </div>
+      <div class="dialog-body">
+        <figure class="dialog-figure">
+          <img id="insp-img" src="" alt="Selected dataset frame" width="600" height="600">
+          <figcaption class="mono" id="insp-meta"></figcaption>
+        </figure>
+        <form id="inspector-form" class="form-stack">
+          <input type="hidden" id="insp-id">
+          <div class="field-row">
+            <label for="insp-usability">Usability Decision</label>
+            <select id="insp-usability">
+              <option value="keep">Keep (High Quality)</option>
+              <option value="review">Review</option>
+              <option value="reject">Reject (Exclude from training)</option>
+              <option value="pending">Pending</option>
+            </select>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="insp-ref">
+            <span>Pin as Gemini Reference (max 14)</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="insp-lora">
+            <span>Include in LoRA Training Export</span>
+          </label>
+          <div class="field-row">
+            <label for="insp-caption">LoRA Training Caption</label>
+            <textarea id="insp-caption" rows="4"></textarea>
+          </div>
+          <div class="field-row">
+            <label for="insp-notes">Curator Notes</label>
+            <input type="text" id="insp-notes">
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Frame Changes</button>
+            <span class="inline-feedback" id="insp-feedback"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
