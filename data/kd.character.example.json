@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "example-kd",
+  "name": "kd",
+  "description": "Personal character with masculine cinematic old-money styling",
+  "identityReferencePolicy": "approved_originals_only",
+  "variants": [
+    {
+      "id": "current_glasses",
+      "label": "Hiện tại có kính",
+      "originalAssetIds": []
+    },
+    {
+      "id": "classic_no_glasses",
+      "label": "Classic không kính",
+      "originalAssetIds": []
+    }
+  ],
+  "styleBrief": {
+    "wardrobe": "black linen shirt, tailored black trousers, simple dark leather shoes",
+    "setting": "wooden chair, warm off-white wall",
+    "light": "natural window light from camera left",
+    "palette": [
+      "warm neutral",
+      "charcoal",
+      "ivory"
+    ]
+  },
+  "privateIntegrations": {
+    "driveFolderId": null,
+    "magnificCharacterIds": []
+  },
+  "training": {
+    "status": "not_started",
+    "modelId": null,
+    "triggerToken": "kdperson",
+    "note": "Trigger token is meaningful only with an actually trained and loaded compatible LoRA."
+  },
+  "mediaIncluded": false
+}

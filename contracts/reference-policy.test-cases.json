@@ -1,0 +1,246 @@
+{
+  "context": {
+    "ownerId": "owner-a",
+    "characterId": "character-a",
+    "variantId": "variant-a"
+  },
+  "cases": [
+    {
+      "name": "approved original is accepted",
+      "assets": [
+        {
+          "id": "original-a",
+          "ownerId": "owner-a",
+          "characterId": "character-a",
+          "variantId": "variant-a",
+          "sourceType": "original",
+          "role": "identity",
+          "reviewStatus": "approved",
+          "consentApproved": true,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "expected": "ok"
+    },
+    {
+      "name": "generated asset relabeled identity is rejected",
+      "assets": [
+        {
+          "id": "original-a",
+          "ownerId": "owner-a",
+          "characterId": "character-a",
+          "variantId": "variant-a",
+          "sourceType": "generated",
+          "role": "identity",
+          "reviewStatus": "approved",
+          "consentApproved": true,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "expected": "NOT_ORIGINAL"
+    },
+    {
+      "name": "enhanced derivative is rejected",
+      "assets": [
+        {
+          "id": "original-a",
+          "ownerId": "owner-a",
+          "characterId": "character-a",
+          "variantId": "variant-a",
+          "sourceType": "enhanced",
+          "role": "identity",
+          "reviewStatus": "approved",
+          "consentApproved": true,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "expected": "NOT_ORIGINAL"
+    },
+    {
+      "name": "pose cannot train identity",
+      "assets": [
+        {
+          "id": "original-a",
+          "ownerId": "owner-a",
+          "characterId": "character-a",
+          "variantId": "variant-a",
+          "sourceType": "original",
+          "role": "pose",
+          "reviewStatus": "approved",
+          "consentApproved": true,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "expected": "NOT_IDENTITY"
+    },
+    {
+      "name": "style cannot train identity",
+      "assets": [
+        {
+          "id": "original-a",
+          "ownerId": "owner-a",
+          "characterId": "character-a",
+          "variantId": "variant-a",
+          "sourceType": "original",
+          "role": "style",
+          "reviewStatus": "approved",
+          "consentApproved": true,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "expected": "NOT_IDENTITY"
+    },
+    {
+      "name": "scene cannot train identity",
+      "assets": [
+        {
+          "id": "original-a",
+          "ownerId": "owner-a",
+          "characterId": "character-a",
+          "variantId": "variant-a",
+          "sourceType": "original",
+          "role": "scene",
+          "reviewStatus": "approved",
+          "consentApproved": true,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "expected": "NOT_IDENTITY"
+    },
+    {
+      "name": "cross owner denied",
+      "assets": [
+        {
+          "id": "original-a",
+          "ownerId": "owner-b",
+          "characterId": "character-a",
+          "variantId": "variant-a",
+          "sourceType": "original",
+          "role": "identity",
+          "reviewStatus": "approved",
+          "consentApproved": true,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "expected": "OWNER_MISMATCH"
+    },
+    {
+      "name": "cross character denied",
+      "assets": [
+        {
+          "id": "original-a",
+          "ownerId": "owner-a",
+          "characterId": "character-b",
+          "variantId": "variant-a",
+          "sourceType": "original",
+          "role": "identity",
+          "reviewStatus": "approved",
+          "consentApproved": true,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "expected": "CHARACTER_MISMATCH"
+    },
+    {
+      "name": "cross appearance denied",
+      "assets": [
+        {
+          "id": "original-a",
+          "ownerId": "owner-a",
+          "characterId": "character-a",
+          "variantId": "variant-b",
+          "sourceType": "original",
+          "role": "identity",
+          "reviewStatus": "approved",
+          "consentApproved": true,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "expected": "VARIANT_MISMATCH"
+    },
+    {
+      "name": "unapproved original denied",
+      "assets": [
+        {
+          "id": "original-a",
+          "ownerId": "owner-a",
+          "characterId": "character-a",
+          "variantId": "variant-a",
+          "sourceType": "original",
+          "role": "identity",
+          "reviewStatus": "pending",
+          "consentApproved": true,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "expected": "NOT_APPROVED"
+    },
+    {
+      "name": "missing consent denied",
+      "assets": [
+        {
+          "id": "original-a",
+          "ownerId": "owner-a",
+          "characterId": "character-a",
+          "variantId": "variant-a",
+          "sourceType": "original",
+          "role": "identity",
+          "reviewStatus": "approved",
+          "consentApproved": false,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "expected": "CONSENT_REQUIRED"
+    },
+    {
+      "name": "invalid hash denied",
+      "assets": [
+        {
+          "id": "original-a",
+          "ownerId": "owner-a",
+          "characterId": "character-a",
+          "variantId": "variant-a",
+          "sourceType": "original",
+          "role": "identity",
+          "reviewStatus": "approved",
+          "consentApproved": true,
+          "sha256": "invalid"
+        }
+      ],
+      "expected": "INVALID_HASH"
+    },
+    {
+      "name": "duplicate bytes denied",
+      "assets": [
+        {
+          "id": "original-a",
+          "ownerId": "owner-a",
+          "characterId": "character-a",
+          "variantId": "variant-a",
+          "sourceType": "original",
+          "role": "identity",
+          "reviewStatus": "approved",
+          "consentApproved": true,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "original-b",
+          "ownerId": "owner-a",
+          "characterId": "character-a",
+          "variantId": "variant-a",
+          "sourceType": "original",
+          "role": "identity",
+          "reviewStatus": "approved",
+          "consentApproved": true,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "expected": "DUPLICATE_ASSET"
+    },
+    {
+      "name": "empty dataset denied",
+      "assets": [],
+      "expected": "EMPTY_DATASET"
+    }
+  ]
+}

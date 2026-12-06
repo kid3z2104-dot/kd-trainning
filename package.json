@@ -1,0 +1,13 @@
+{
+  "name": "kd-character-studio-handoff",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Antigravity implementation handoff and tested reference-admission core; not a running dashboard",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/reference-policy.test.mjs"
+  }
+}

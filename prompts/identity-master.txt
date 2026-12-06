@@ -1,0 +1,12 @@
+Create one photorealistic editorial photograph of the selected kd CHARACTER reference.
+Use only the selected original character references as the source of identity. Preserve facial proportions, eyes, eyebrows, nose, lips, jawline, hairline, apparent age, natural skin texture and asymmetry. Keep glasses and hair consistent with the selected appearance variant.
+POSE controls body position and camera framing only.
+STYLE controls light, palette, wardrobe and photographic treatment only.
+SCENE controls background and composition only.
+Never blend or transfer a face from secondary references.
+SHOT: {{shot}}
+WARDROBE: {{wardrobe}}
+SCENE: {{scene}}
+LIGHT: {{lighting}}
+One person, one photograph. No collage or text. Anatomically plausible hands and body. Prioritize identity consistency over beautification.
+Implementation note: this prompt does not enforce isolation by itself. The backend must route only the approved, role-specific conditioning payloads.

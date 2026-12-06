@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "name": "KD Character Studio Antigravity Ubuntu Handoff",
+  "kind": "implementation_handoff_not_running_application",
+  "gitRemote": "https://github.com/kid3z2104-dot/kd-trainning.git",
+  "privateMediaIncluded": false,
+  "credentialsIncluded": false,
+  "manifestExcludesItself": true,
+  "verification": {
+    "jsonParsed": 6,
+    "referencePolicyCasesPassed": 15,
+    "execution": "Pure reference-policy JavaScript evaluated in orchestration runtime; Ubuntu, Node test runner and live APIs not executed."
+  },
+  "files": [
+    {
+      "path": ".agents/rules/kd-identity.md",
+      "bytes": 909,
+      "crc32": "35ef8af5"
+    },
+    {
+      "path": ".agents/rules/training-and-costs.md",
+      "bytes": 868,
+      "crc32": "c552438a"
+    },
+    {
+      "path": ".agents/skills/build-kd-studio/SKILL.md",
+      "bytes": 1512,
+      "crc32": "2d800a83"
+    },
+    {
+      "path": ".env.example",
+      "bytes": 1061,
+      "crc32": "a4bb7868"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 315,
+      "crc32": "2d46bdda"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 1534,
+      "crc32": "75654680"
+    },
+    {
+      "path": "config/project.example.json",
+      "bytes": 754,
+      "crc32": "fb6ba94b"
+    },
+    {
+      "path": "contracts/openapi.json",
+      "bytes": 4857,
+      "crc32": "4a683449"
+    },
+    {
+      "path": "contracts/provider.ts",
+      "bytes": 2027,
+      "crc32": "ade9faa1"
+    },
+    {
+      "path": "contracts/reference-policy.test-cases.json",
+      "bytes": 7075,
+      "crc32": "a31a774a"
+    },
+    {
+      "path": "data/kd.character.example.json",
+      "bytes": 1064,
+      "crc32": "f29e70f2"
+    },
+    {
+      "path": "docs/ACCEPTANCE.md",
+      "bytes": 2282,
+      "crc32": "75cf8291"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 2465,
+      "crc32": "7c269bb8"
+    },
+    {
+      "path": "docs/DATA_AND_PRIVACY.md",
+      "bytes": 1887,
+      "crc32": "104059a3"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_PLAN.md",
+      "bytes": 1978,
+      "crc32": "261410a7"
+    },
+    {
+      "path": "docs/INTEGRATIONS.md",
+      "bytes": 2911,
+      "crc32": "08d02e11"
+    },
+    {
+      "path": "docs/PRODUCT_REQUIREMENTS.md",
+      "bytes": 2366,
+      "crc32": "4b29dddb"
+    },
+    {
+      "path": "docs/STATE_OF_WORK.md",
+      "bytes": 1689,
+      "crc32": "a38f64ed"
+    },
+    {
+      "path": "docs/TRAINING_LORA.md",
+      "bytes": 3235,
+      "crc32": "c629fdc4"
+    },
+    {
+      "path": "docs/UBUNTU_DEPLOYMENT.md",
+      "bytes": 2221,
+      "crc32": "6a1ee1e3"
+    },
+    {
+      "path": "package.json",
+      "bytes": 338,
+      "crc32": "6e351c85"
+    },
+    {
+      "path": "packages/core/reference-policy.mjs",
+      "bytes": 1835,
+      "crc32": "82eaf1a4"
+    },
+    {
+      "path": "prompts/evaluation.json",
+      "bytes": 1308,
+      "crc32": "30b4483c"
+    },
+    {
+      "path": "prompts/identity-master.txt",
+      "bytes": 960,
+      "crc32": "43db8790"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2916,
+      "crc32": "8e495d85"
+    },
+    {
+      "path": "scripts/check_ubuntu.sh",
+      "bytes": 544,
+      "crc32": "86837d32"
+    },
+    {
+      "path": "scripts/verify_bundle.py",
+      "bytes": 1159,
+      "crc32": "67238651"
+    },
+    {
+      "path": "sources/official-docs.md",
+      "bytes": 1315,
+      "crc32": "bb05f840"
+    },
+    {
+      "path": "START_HERE_ANTIGRAVITY.md",
+      "bytes": 2488,
+      "crc32": "3e195f54"
+    },
+    {
+      "path": "tests/reference-policy.test.mjs",
+      "bytes": 990,
+      "crc32": "d80d4dda"
+    }
+  ]
+}

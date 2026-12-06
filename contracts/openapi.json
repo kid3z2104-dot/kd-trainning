@@ -1,0 +1,200 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "KD Character Studio implementation contract",
+    "version": "0.1.0",
+    "description": "Proposed endpoints; implementation must add complete request/response schemas and tests before production."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000"
+    }
+  ],
+  "security": [
+    {
+      "session": []
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Liveness without secret/provider details",
+        "responses": {
+          "200": {
+            "description": "Process alive"
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "summary": "Database/queue/storage readiness; external providers reported separately",
+        "responses": {
+          "200": {
+            "description": "Ready"
+          },
+          "503": {
+            "description": "Core dependency unavailable"
+          }
+        }
+      }
+    },
+    "/api/providers": {
+      "get": {
+        "summary": "Authenticated provider capability status",
+        "responses": {
+          "200": {
+            "description": "Verified capabilities with checkedAt/evidence"
+          }
+        }
+      }
+    },
+    "/api/characters": {
+      "post": {
+        "summary": "Create owned character",
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          }
+        }
+      }
+    },
+    "/api/datasets": {
+      "post": {
+        "summary": "Freeze eligible owned originals and captions",
+        "responses": {
+          "201": {
+            "description": "Immutable dataset version"
+          },
+          "422": {
+            "description": "Admission/split validation failed"
+          }
+        }
+      }
+    },
+    "/api/training/quotes": {
+      "post": {
+        "summary": "Quote immutable dataset, compatible base model and configuration",
+        "responses": {
+          "201": {
+            "description": "Expiring quote"
+          },
+          "409": {
+            "description": "Trainer unsupported or unavailable"
+          }
+        }
+      }
+    },
+    "/api/training/jobs": {
+      "post": {
+        "summary": "Submit an approved quote idempotently",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "approvedQuoteId",
+                  "idempotencyKey"
+                ],
+                "properties": {
+                  "approvedQuoteId": {
+                    "type": "string"
+                  },
+                  "idempotencyKey": {
+                    "type": "string",
+                    "minLength": 16
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Persisted job"
+          },
+          "409": {
+            "description": "Quote expired/changed or budget conflict"
+          },
+          "422": {
+            "description": "Dataset/model mismatch"
+          }
+        }
+      }
+    },
+    "/api/jobs/{jobId}": {
+      "get": {
+        "summary": "Owned durable job status and actual/unknown cost",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "jobId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current reconciled status"
+          },
+          "404": {
+            "description": "Not found or not owned"
+          }
+        }
+      }
+    },
+    "/api/generation/jobs": {
+      "post": {
+        "summary": "Reference or compatible LoRA generation with role-scoped conditioning",
+        "responses": {
+          "202": {
+            "description": "Persisted generation job"
+          },
+          "422": {
+            "description": "Invalid reference roles or incompatible model"
+          }
+        }
+      }
+    },
+    "/api/webhooks/{provider}": {
+      "post": {
+        "summary": "Authenticated, idempotent provider events",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "provider",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Accepted event"
+          },
+          "401": {
+            "description": "Invalid signature"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "kd_session"
+      }
+    }
+  }
+}

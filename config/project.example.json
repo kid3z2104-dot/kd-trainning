@@ -1,0 +1,32 @@
+{
+  "name": "KD Character Studio",
+  "purpose": "Ubuntu dashboard for character curation, reference generation and verified LoRA training",
+  "language": "vi",
+  "appearance": "cinematic old money",
+  "target": {
+    "os": "Ubuntu LTS",
+    "apiOnlyAppServer": true,
+    "localGpuRequired": false
+  },
+  "git": {
+    "remote": "https://github.com/kid3z2104-dot/kd-trainning.git",
+    "requestedAuthorEmail": "kid3z2104@gmail.com",
+    "scope": "repository_local_only"
+  },
+  "providers": {
+    "gemini": {
+      "enabled": false
+    },
+    "magnific": {
+      "enabled": false
+    },
+    "comfyui": {
+      "enabled": false
+    },
+    "loraTrainer": {
+      "enabled": false
+    }
+  },
+  "paidJobsDefaultEnabled": false,
+  "privateDataIncluded": false
+}

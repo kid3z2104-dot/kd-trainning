@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Review prompts, not automatic paid jobs or training captions",
+  "requiresApprovedQuote": true,
+  "appearance": "choose exactly one variant",
+  "scenarios": [
+    {
+      "id": "neutral_front",
+      "prompt": "Neutral head-and-shoulders photograph of the selected kd appearance, eye-level camera, plain wall, soft even daylight, natural skin texture."
+    },
+    {
+      "id": "old_money_seated",
+      "prompt": "Full-body editorial photograph of the selected kd appearance, seated on a wooden chair, black linen shirt and tailored trousers, warm off-white wall, natural window light from camera left, 50mm perspective."
+    },
+    {
+      "id": "outdoor_cafe",
+      "prompt": "Medium candid photograph of the selected kd appearance at an outdoor cafe, cream linen shirt, soft daylight, natural expression."
+    },
+    {
+      "id": "three_quarter",
+      "prompt": "Three-quarter portrait of the selected kd appearance looking slightly to the side, neutral studio light and background. Preserve facial proportions."
+    }
+  ],
+  "reviewFields": [
+    "facial_proportions",
+    "eyes_brows_nose_lips",
+    "jaw_hairline_asymmetry",
+    "appearance_variant",
+    "skin_texture",
+    "hands_anatomy",
+    "lighting_reflections"
+  ],
+  "doNotAutoTrainOnOutputs": true
+}
