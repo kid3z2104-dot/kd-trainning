@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Điều khiển app Linux</title>
+<link rel="stylesheet" href="/dashboard.css">
+<script src="/dashboard.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>Điều khiển app <span>Linux</span></h1><p>Theo dõi và điều khiển dịch vụ trên máy này.</p></div>
+    <button id="refresh" type="button">Cập nhật</button>
+  </header>
+  <section class="summary" aria-label="Tổng quan">
+    <div><small>Dịch vụ đang chạy</small><strong id="running">—</strong></div>
+    <div><small>Dung lượng còn trống</small><strong id="disk">—</strong></div>
+  </section>
+  <h2>Danh sách ứng dụng</h2>
+  <p id="message" role="status">Đang đọc trạng thái dịch vụ…</p>
+  <section id="apps" aria-label="Ứng dụng"></section>
+</main>
+</body>
+</html>
+

@@ -1,0 +1,42 @@
+{
+  "apps": [
+    {
+      "id": "wallprint",
+      "name": "Wallprint Studio 3D Pro",
+      "unit": "wallprint-studio.service",
+      "note": "Bản thiết kế và xuất file in chính. Frontend đã qua kiểm tra TypeScript."
+    },
+    {
+      "id": "print-worker",
+      "name": "Native print worker",
+      "unit": "wallprint-worker.service",
+      "note": "Dịch vụ CMYK/TIFF. Dùng khi quy trình in cần ICC của máy in."
+    },
+    {
+      "id": "comfyui",
+      "name": "ComfyUI",
+      "unit": "comfyui.service",
+      "note": "Dịch vụ tạo ảnh tùy chọn. Có thể chạy trên máy GPU riêng."
+    },
+    {
+      "id": "kd-training",
+      "name": "KD Character Studio",
+      "note": "Gói triển khai training cá nhân. Chưa có tiến trình dashboard hoặc trainer để khởi động."
+    },
+    {
+      "id": "dena",
+      "name": "Dena",
+      "note": "Frontend Wallprint khác có Express, Gemini và Firebase. Giữ để đối chiếu trước khi dọn."
+    },
+    {
+      "id": "previz",
+      "name": "PREVIZ 3D",
+      "note": "Checkout đang kiểm tra chỉ có .gitattributes trong HEAD."
+    },
+    {
+      "id": "nexus",
+      "name": "NEXUS AI PC OS",
+      "note": "Thư mục trong Documents chưa có mã nguồn để build."
+    }
+  ]
+}
