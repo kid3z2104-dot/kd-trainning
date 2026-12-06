@@ -1,0 +1,16 @@
+services:
+  kd-character-studio:
+    build: .
+    container_name: kd-character-studio
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - DRIVE_ROOT_FOLDER_ID=1inPbVnMJR-ixEKDTfbJ3xm9F16CyWfkH
+      - DRIVE_FACE_FOLDER_ID=1llLk2nY7DiklyGfVgTTlUZEbxTr7pV1G
+      - DRIVE_OUTPUT_FOLDER_ID=1jQy9I6nw6fvetknR_L2OmwrUUF4tXBnG
+    volumes:
+      - ./workspace:/app/workspace
+    restart: unless-stopped
